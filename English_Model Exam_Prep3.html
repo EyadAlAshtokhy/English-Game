@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Quest | Prep 3</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+:root{--bg:#080f1e;--panel:#121e33;--panel2:#1a2a45;--line:rgba(255,255,255,.1);--blue:#7793ff;--gold:#ffd16b;--green:#39d6a1;--red:#ff7187;--white:#f4f7ff;--muted:#a4b1c8}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--white);font-family:Inter,Arial,sans-serif;background:radial-gradient(circle at 12% 0%,#1a3154,transparent 32%),radial-gradient(circle at 90% 90%,#29234a,transparent 28%),var(--bg)}
+button,input{font:inherit}button{cursor:pointer}.wrap{width:min(1000px,94%);margin:auto}header{padding:17px 0;border-bottom:1px solid var(--line)}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:.5px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--blue),#a16ee9);display:grid;place-items:center;font-size:23px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:4px;letter-spacing:1.2px}.year{color:var(--gold);font-weight:800;font-size:12px}.hero{text-align:center;padding:45px 10px 24px}.tag{display:inline-block;color:#c7d2ff;background:#7793ff1c;border:1px solid #7793ff55;padding:8px 14px;border-radius:30px;font-size:11px;font-weight:800;letter-spacing:1px}.hero h1{font-size:clamp(34px,7vw,58px);margin:18px 0 10px;line-height:1.1}.hero h1 span{color:var(--blue)}.muted{color:var(--muted);line-height:1.8;font-size:13px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 26px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}.stat strong{display:block;color:var(--gold);font-size:25px}.stat span{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:1px}.card{padding:28px;margin-bottom:35px;background:linear-gradient(140deg,#192b48,#202342)}.card h2{margin:8px 0 12px}.field{display:grid;gap:7px;text-align:left;margin:14px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:10px;background:#0c1729;color:white;outline:none}.field input:focus{border-color:var(--blue)}.btn{border:0;border-radius:11px;padding:13px 20px;font-weight:800;transition:.2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:linear-gradient(135deg,var(--blue),#906fe9);color:white}.gold{background:var(--gold);color:#172033}.secondary{background:#263650;color:white;border:1px solid var(--line)}.full{width:100%}.hidden{display:none!important}
+.hud{position:sticky;top:0;z-index:10;background:#080f1eef;backdrop-filter:blur(12px);padding:14px 0;border-bottom:1px solid var(--line)}.hudrow{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:12px;font-weight:800}.xp{color:var(--gold)}.track{height:8px;background:#29364e;border-radius:20px;overflow:hidden;margin-top:11px}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--green));transition:.3s}.levelbar{display:flex;justify-content:space-between;gap:8px;margin:17px 0;flex-wrap:wrap}.level{flex:1;min-width:110px;text-align:center;background:#111d31;border:1px solid var(--line);padding:10px 6px;border-radius:12px;color:var(--muted);font-size:10px;font-weight:800}.level.active{border-color:var(--gold);color:var(--gold);background:#ffd16b14}.gamegrid{display:grid;grid-template-columns:1fr 250px;gap:17px;align-items:start}.question{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden}.qtop{padding:17px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.section{color:var(--gold);font-size:10px;font-weight:900;letter-spacing:1px}.counter{font-size:11px;color:var(--muted);margin-top:5px}.points{color:var(--gold);background:#ffd16b18;padding:8px 10px;border-radius:8px;font-size:11px}.qbody{padding:23px;animation:fade .25s}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.qtext{font-size:19px;line-height:1.7;margin:0 0 12px}.hint{font-size:12px;color:var(--muted);margin-bottom:17px}.passage{white-space:pre-line;background:#0d1a2d;border-left:3px solid var(--gold);padding:17px;border-radius:10px;margin-bottom:20px;color:#dce6f8;font-size:13px;line-height:1.9}.passage b{color:var(--gold)}.choices{display:grid;gap:10px}.choice{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:13px;border:1px solid var(--line);background:#0d192b;color:var(--white);border-radius:11px;min-height:54px;transition:.15s}.choice:not(:disabled):hover{border-color:var(--blue);background:#1a2b47}.letter{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:#293852;font-weight:900;font-size:11px;flex-shrink:0}.choice.correct{border-color:var(--green);background:#39d6a11c}.choice.wrong{border-color:var(--red);background:#ff71871a}.choice:disabled{cursor:default;opacity:1}.feedback{display:none;margin-top:17px;border-radius:12px;padding:15px;line-height:1.7;font-size:13px}.feedback.show{display:block;animation:fade .25s}.feedback.good{background:#39d6a118;border:1px solid #39d6a155}.feedback.bad{background:#ff718718;border:1px solid #ff718755}.feedback strong{display:block;margin-bottom:4px}.qbottom{padding:16px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.side{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.side h3{margin:0 0 12px;font-size:13px}.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mini{background:#0d192b;border-radius:10px;padding:12px;text-align:center}.mini strong{display:block;color:var(--gold);font-size:20px}.mini small{color:var(--muted);font-size:10px}.streak{margin-top:12px;color:var(--muted);font-size:12px;line-height:1.7}.badgebox{margin-top:14px;padding:12px;border-radius:11px;background:#ffd16b12;border:1px solid #ffd16b33;color:var(--gold);font-size:12px;line-height:1.6}.result{padding:30px 0 55px}.resultcard{background:linear-gradient(145deg,#192b48,#252344);border:1px solid var(--line);border-radius:22px;padding:30px 22px;text-align:center}.trophy{font-size:55px}.scorecircle{width:150px;height:150px;border:7px solid var(--blue);border-radius:50%;display:grid;place-items:center;margin:22px auto;box-shadow:0 0 32px #7793ff22}.scorecircle strong{display:block;font-size:35px}.scorecircle small{color:var(--muted)}.resultstats{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:20px 0}.rstat{background:#ffffff0b;padding:14px 6px;border-radius:11px}.rstat strong{display:block;color:var(--gold);font-size:20px}.rstat small{color:var(--muted);font-size:10px}.review{margin-top:25px;text-align:left}.reviewitem{padding:13px;margin:9px 0;background:#0d192b;border:1px solid var(--line);border-radius:10px;font-size:12px;line-height:1.7}.reviewitem.good{border-left:3px solid var(--green)}.reviewitem.bad{border-left:3px solid var(--red)}.certificate{margin:25px auto 0;max-width:760px;background:#fff;color:#172033;padding:32px;border:9px double #c6a24c;text-align:center;border-radius:5px}.certificate h2{font-size:30px;color:#18345b;margin:10px}.certificate .certname{font-size:28px;font-weight:900;color:#a47a20;margin:16px}.certificate p{line-height:1.8}.certmeta{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;margin-top:25px;font-size:13px}.certline{border-top:1px solid #777;padding-top:8px;min-width:150px}.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}.footer{text-align:center;padding:23px;color:var(--muted);font-size:10px;border-top:1px solid var(--line)}
+@media(max-width:760px){.gamegrid{grid-template-columns:1fr}.side{order:-1}.mini-stats{grid-template-columns:repeat(4,1fr)}.mini{padding:8px 3px}.mini strong{font-size:17px}.side h3,.streak,.badgebox{display:none}.qbody{padding:18px}.qtext{font-size:17px}.resultstats{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:white!important;color:#111!important}.wrap>header,.hero,.stats,#welcome,#game,#result .resultcard>*,#result .actions,.footer{display:none!important}#result{display:block!important;padding:0}.certificate{display:block!important;margin:0 auto;border:9px double #c6a24c!important;break-inside:avoid}.certificate *{color:#172033!important}}
+</style></head><body>
+<header><div class="wrap nav"><div class="brand"><div class="logo">🚀</div><div>ENGLISH QUEST<small>PREP 3 • FIRST TERM • 2026/2027</small></div></div><div class="year">LEARN • PLAY • LEVEL UP</div></div></header>
+<main class="wrap">
+<section id="welcome"><div class="hero"><span class="tag">✦ THE ULTIMATE ENGLISH ADVENTURE</span><h1>ENGLISH <span>QUEST</span></h1><p class="muted">21 questions. 4 stages. One champion.<br>Show your skills and unlock your English levels!</p></div>
+<div class="stats"><div class="stat"><strong>21</strong><span>QUESTIONS</span></div><div class="stat"><strong>22.5</strong><span>TOTAL MARKS</span></div><div class="stat"><strong>4</strong><span>ADVENTURE LEVELS</span></div></div>
+<div class="card"><div style="font-size:48px">🎮</div><span class="tag">READY TO PLAY</span><h2>Ready to begin your quest?</h2><p class="muted">No student name is needed. Start playing, get instant feedback, earn XP and unlock new levels!</p>
+<div class="field"><label for="className">CLASS / GROUP</label><input id="className" placeholder="Example: Prep 3 / Class A" maxlength="50"></div>
+<div class="field"><label for="teacherName">TEACHER NAME (OPTIONAL)</label><input id="teacherName" placeholder="Teacher's name" maxlength="60"></div>
+<button class="btn primary full" onclick="startGame()">START MY QUEST 🚀</button><p class="muted" style="font-size:10px">Instant correction • XP rewards • Achievement badges • Printable certificate</p></div></section>
+<section id="game" class="hidden"><div class="hud"><div class="wrap"><div class="hudrow"><span id="stageName">WORD EXPLORER</span><span class="xp">⚡ <span id="xp">0</span> XP</span><span id="progressText">1 / 21</span></div><div class="track"><div class="fill" id="progressFill"></div></div></div></div>
+<div class="levelbar wrap" id="levelbar"><div class="level active">🔤 WORD EXPLORER</div><div class="level">📖 READING DETECTIVE</div><div class="level">🌱 STORY HERO</div><div class="level">🏆 GRAMMAR MASTER</div></div>
+<div class="gamegrid"><div class="question"><div class="qtop"><div><div class="section" id="sectionLabel"></div><div class="counter" id="counter"></div></div><div class="points" id="points"></div></div><div class="qbody" id="qbody"><div id="passageBox"></div><h2 class="qtext" id="questionText"></h2><div class="hint" id="hint"></div><div class="choices" id="choices"></div><div class="feedback" id="feedback" aria-live="polite"></div></div><div class="qbottom"><span class="muted" id="tip">Choose the best answer.</span><button class="btn primary" id="nextBtn" onclick="nextQuestion()" disabled>Choose an answer first →</button></div></div>
+<aside class="side"><h3>YOUR ADVENTURE</h3><div class="mini-stats"><div class="mini"><strong id="correctNum">0</strong><small>Correct</small></div><div class="mini"><strong id="wrongNum">0</strong><small>Incorrect</small></div><div class="mini"><strong id="streakNum">0</strong><small>Streak</small></div><div class="mini"><strong id="bestNum">0</strong><small>Best streak</small></div></div><div class="streak" id="streakMessage">Every answer is a chance to learn. Keep going!</div><div class="badgebox" id="badgeBox">🎖️ First badge waiting to be unlocked!</div></aside></div></section>
+<section id="result" class="result hidden"><div class="resultcard"><div class="trophy">🏆</div><h1>QUEST COMPLETED!</h1><p class="muted" id="resultMessage"></p><div class="scorecircle"><div><strong id="score">0</strong><small> / 22.5 MARKS</small></div></div><h2 id="resultTitle">English Champion!</h2><div class="resultstats"><div class="rstat"><strong id="percentage">0%</strong><small>RESULT</small></div><div class="rstat"><strong id="correctCount">0</strong><small>CORRECT</small></div><div class="rstat"><strong id="wrongCount">0</strong><small>INCORRECT</small></div><div class="rstat"><strong id="finalXP">0</strong><small>TOTAL XP</small></div></div><div class="review"><h3>📝 YOUR ANSWER REVIEW</h3><div id="answerReview"></div></div></div>
+<div class="certificate" id="certificate"><div style="font-size:42px">🏅</div><div style="letter-spacing:4px;font-weight:800;color:#a47a20">CERTIFICATE OF ACHIEVEMENT</div><h2>ENGLISH QUEST</h2><p>This certificate is proudly presented to</p><div class="certname" id="certStudent">ENGLISH QUEST PLAYER</div><p>For successfully completing the English Quest<br>and demonstrating knowledge, effort and determination.</p><h3 id="certAward" style="color:#a47a20">ENGLISH ACHIEVER</h3><div class="certmeta"><div class="certline"><b id="certClass">Class</b><br>Class / Group</div><div class="certline"><b id="certScore">0 / 22.5</b><br>Final Score</div><div class="certline"><b id="certDate"></b><br>Date</div></div><div style="margin-top:24px;color:#777;font-size:12px" id="certTeacher"></div></div>
+<div class="actions"><button class="btn gold" onclick="printCertificate()">PRINT CERTIFICATE 🖨️</button><button class="btn secondary" onclick="location.reload()">PLAY AGAIN ↻</button></div></section>
+</main><footer class="footer">ENGLISH QUEST • PREP 3 • 2026/2027<br><br>LEARN • ACHIEVE • INSPIRE</footer>
+<script>
+const readingPassage = `Our values are very important because they shape our personal identity.
+Values are the good ideas and rules that guide us in our daily life.
+Honesty, respect, kindness, responsibility and patience are examples
+of important values.
+
+Honesty teaches us to tell the truth, even when it is difficult.
+Respect helps us listen to others and accept their different opinions.
+Kindness makes us help people who need us.
+Responsibility teaches us to do our duties and accept the results of
+our actions. Patience helps us stay calm when we face problems.
+
+For example, if a student finds a lost wallet at school, honesty
+encourages him to give it to a teacher instead of keeping it.
+This simple action shows his good character.
+
+People may have different personalities, but good values can make
+them better and stronger. Therefore, we should practice good values
+every day because they shape who we are and help us build a better future.`;
+const questions = [
+
+    // SECTION 1
+    {
+        section:"SECTION 01 • VOCABULARY & GRAMMAR",
+        points:.5,
+        text:'He was very delighted after the match. The antonym of "delighted" is ...',
+        options:["Happy","Disappointed","Glad","Excited"],
+        answer:1
+    },
+    {
+        section:"SECTION 01 • VOCABULARY & GRAMMAR",
+        points:.5,
+        text:'We add the suffix ... to make an adjective from "interest".',
+        options:["-er","-ment","-ed","-ness"],
+        answer:2
+    },
+    {
+        section:"SECTION 01 • VOCABULARY & GRAMMAR",
+        points:.5,
+        text:'She felt happy when she passed the exam. The synonym of "happy" is ...',
+        options:["Depressed","Curious","Glad","Tired"],
+        answer:2
+    },
+    {
+        section:"SECTION 01 • VOCABULARY & GRAMMAR",
+        points:.5,
+        text:'Hassan decided to ... responsibility for his family.',
+        options:["Do","Take","Write","Make"],
+        answer:1
+    },
+    {
+        section:"SECTION 01 • VOCABULARY & GRAMMAR",
+        points:.5,
+        text:'... means bravery to do something new or scary.',
+        options:["Symbol","Honesty","Patience","Courage"],
+        answer:3
+    },
+
+    // SECTION 2 - READING
+    {
+        section:"SECTION 02 • READING COMPREHENSION",
+        points:2,
+        passage:true,
+        text:"What is the main idea of the text about values?",
+        hint:"Choose the best title for the whole passage.",
+        options:[
+            "The importance of values in our lives",
+            "How to solve problems at school",
+            "The importance of making new friends",
+            "Different types of school activities"
+        ],
+        answer:0
+    },
+    {
+        section:"SECTION 02 • READING COMPREHENSION",
+        points:2,
+        passage:true,
+        text:'The word "shape" in the text is closest in meaning to ...',
+        options:[
+            "Play",
+            "Form or influence",
+            "Need",
+            "Destroy"
+        ],
+        answer:1
+    },
+    {
+        section:"SECTION 02 • READING COMPREHENSION",
+        points:1.5,
+        passage:true,
+        text:"What is the benefit of kindness?",
+        options:[
+            "It helps us stay calm when facing problems.",
+            "It teaches us to accept the results of our actions.",
+            "It makes us help people who need us.",
+            "It helps us tell the truth in difficult situations."
+        ],
+        answer:2
+    },
+    {
+        section:"SECTION 02 • READING COMPREHENSION",
+        points:1.5,
+        passage:true,
+        text:"How do we know that the student who finds the wallet has good values?",
+        options:[
+            "He keeps the wallet until someone asks for it.",
+            "He gives the lost wallet to a teacher instead of keeping it.",
+            "He asks his friends to take the wallet home.",
+            "He ignores the wallet and leaves the school."
+        ],
+        answer:1
+    },
+    {
+        section:"SECTION 02 • READING COMPREHENSION",
+        points:1.5,
+        passage:true,
+        text:"What is the difference between honesty and respect?",
+        options:[
+            "Honesty means helping others, while respect means staying calm.",
+            "Honesty means doing duties, while respect means accepting results.",
+            "Honesty teaches us to tell the truth, while respect helps us listen to others and accept their opinions.",
+            "Honesty means being patient, while respect means being responsible."
+        ],
+        answer:2
+    },
+    {
+        section:"SECTION 02 • READING COMPREHENSION",
+        points:1.5,
+        passage:true,
+        text:"What lesson do we learn from the text?",
+        options:[
+            "We should avoid helping people with problems.",
+            "We should practise good values every day because they shape who we are and help us build a better future.",
+            "We should only respect people who have the same opinions.",
+            "We should keep our values private and never show them."
+        ],
+        answer:1
+    },
+
+    // SECTION 3 - ZEINA
+    {
+        section:"SECTION 03 • STORY QUESTIONS – ZEINA",
+        points:1,
+        text:"Zeina felt hurt when some students ...",
+        hint:"Answer according to the story you studied in your curriculum.",
+        options:[
+            "Presented their school projects",
+            "Laughed at or ignored her",
+            "Prepared the school garden",
+            "Helped her with the soil"
+        ],
+        answer:1
+    },
+    {
+        section:"SECTION 03 • STORY QUESTIONS – ZEINA",
+        points:1,
+        text:"Zeina believed that ... could bring the school community together.",
+        hint:"Remember the events and ideas in the story.",
+        options:[
+            "The school garden",
+            "A football match",
+            "A school examination",
+            "A classroom competition"
+        ],
+        answer:0
+    },
+    {
+        section:"SECTION 03 • STORY QUESTIONS – ZEINA",
+        points:1,
+        text:"What did the students use to help the soil?",
+        options:[
+            "Harmful chemicals",
+            "Plastic materials",
+            "Natural fertilizers",
+            "Artificial colours"
+        ],
+        answer:2
+    },
+    {
+        section:"SECTION 03 • STORY QUESTIONS – ZEINA",
+        points:1,
+        text:"What helped Zeina stay motivated when things were hard?",
+        options:[
+            "Her desire to win a competition only",
+            "Her strong belief in her idea and the support of her friends and teacher",
+            "Her decision to stop working on the garden",
+            "The absence of problems at school"
+        ],
+        answer:1
+    },
+
+    // SECTION 4 - REWRITE
+    {
+        section:"SECTION 04 • REWRITE",
+        points:1,
+        text:"Huda didn't phone me, so I didn't go out. (If ...)",
+        options:[
+            "If Huda phoned me, I would go out.",
+            "If Huda had phoned me, I would have gone out.",
+            "If Huda has phoned me, I will go out.",
+            "If Huda would phone me, I went out."
+        ],
+        answer:1
+    },
+    {
+        section:"SECTION 04 • REWRITE",
+        points:1,
+        text:"We will watch the match next Friday. (The match ...)",
+        options:[
+            "The match watched us next Friday.",
+            "The match is watching next Friday.",
+            "The match will be watched next Friday.",
+            "The match has watched next Friday."
+        ],
+        answer:2
+    },
+    {
+        section:"SECTION 04 • REWRITE",
+        points:1,
+        text:'Omar said, "I played football yesterday." (Omar said that ...)',
+        options:[
+            "Omar said that he plays football yesterday.",
+            "Omar said that he had played football the day before.",
+            "Omar said that I played football tomorrow.",
+            "Omar said that he will play football the next day."
+        ],
+        answer:1
+    },
+
+    // SECTION 5 - COMPLETE
+    {
+        section:"SECTION 05 • COMPLETE THE SENTENCES",
+        points:1,
+        text:"... you tidied your room yet?",
+        hint:"(Did)",
+        options:["Have","Has","Do","Are"],
+        answer:0
+    },
+    {
+        section:"SECTION 05 • COMPLETE THE SENTENCES",
+        points:1,
+        text:"You ... follow safety rules.",
+        hint:"(mustn't)",
+        options:["mustn't","must","couldn't","wouldn't"],
+        answer:1
+    },
+    {
+        section:"SECTION 05 • COMPLETE THE SENTENCES",
+        points:1,
+        text:"Adham, ... to me carefully.",
+        hint:"(listened)",
+        options:["listening","listens","listen","listened"],
+        answer:2
+    }
+];
+const stages=[{name:"WORD EXPLORER",start:0,end:5,icon:"🔤"},{name:"READING DETECTIVE",start:5,end:11,icon:"📖"},{name:"STORY HERO",start:11,end:15,icon:"🌱"},{name:"GRAMMAR MASTER",start:15,end:21,icon:"🏆"}];
+let current=0,answers={},xp=0,correct=0,wrong=0,streak=0,bestStreak=0,player={className:"",teacher:""},finished=false;
+const totalMarks=questions.reduce((s,q)=>s+q.points,0);
+function el(id){return document.getElementById(id)}
+function sound(type){try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type="sine";o.frequency.value=type==="good"?660:type==="bad"?190:520;g.gain.setValueAtTime(.0001,c.currentTime);g.gain.exponentialRampToValueAtTime(.12,c.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+.22);o.start();o.stop(c.currentTime+.23);o.onended=()=>c.close()}catch(e){}}
+function startGame(){player.className=el('className').value.trim()||'Prep 3';player.teacher=el('teacherName').value.trim();el('welcome').classList.add('hidden');el('game').classList.remove('hidden');renderQuestion();window.scrollTo({top:0,behavior:'smooth'})}
+function stageFor(i){return stages.findIndex(s=>i>=s.start&&i<s.end)}
+function renderQuestion(){if(finished)return;const q=questions[current],stage=stageFor(current);el('sectionLabel').textContent=q.section;el('counter').textContent=`QUESTION ${current+1} OF ${questions.length}`;el('points').textContent=`${q.points} ${q.points===1?'MARK':'MARKS'}`;el('questionText').textContent=q.text;el('hint').textContent=q.hint||'Choose one correct answer.';el('passageBox').innerHTML='';if(q.passage){const p=document.createElement('div');p.className='passage';const label=document.createElement('b');label.textContent='📖 READING PASSAGE\n\n';p.append(label,document.createTextNode(readingPassage));el('passageBox').append(p)}
+const choices=el('choices');choices.innerHTML='';q.options.forEach((option,i)=>{const b=document.createElement('button');b.className='choice';b.type='button';const letter=document.createElement('span');letter.className='letter';letter.textContent='ABCD'[i];const text=document.createElement('span');text.textContent=option;b.append(letter,text);if(answers[current]){b.disabled=true;if(i===q.answer)b.classList.add('correct');if(i===answers[current].selected&&i!==q.answer)b.classList.add('wrong')}else b.onclick=()=>selectAnswer(i);choices.append(b)});
+const fb=el('feedback');fb.className='feedback';fb.innerHTML='';if(answers[current]){const a=answers[current],good=a.correct;fb.classList.add('show',good?'good':'bad');const strong=document.createElement('strong');strong.textContent=good?'✓ Excellent! Correct answer.':'✗ Not quite. Let’s learn from it!';const msg=document.createElement('span');msg.textContent=good?`You earned ${q.points} marks and 50 XP.`:`The correct answer is: ${q.options[q.answer]}. Keep trying — mistakes help us learn.`;fb.append(strong,msg)}
+el('nextBtn').disabled=!answers[current];el('nextBtn').textContent=current===questions.length-1?'SEE MY RESULTS 🏆':'NEXT QUESTION →';el('tip').textContent=answers[current]?'Answer checked. Move on when you are ready.':'Choose one option to get instant feedback.';
+el('stageName').textContent=stages[stage].icon+' '+stages[stage].name;document.querySelectorAll('.level').forEach((n,i)=>{n.classList.toggle('active',i===stage);n.style.opacity=i<stage?'.65':i>stage?'.45':'1'});el('progressText').textContent=`${current+1} / ${questions.length}`;el('progressFill').style.width=((current+(answers[current]?1:0))/questions.length*100)+'%';updateHUD();el('qbody').style.animation='none';el('qbody').offsetHeight;el('qbody').style.animation=''}
+function selectAnswer(i){if(answers[current])return;const q=questions[current],isCorrect=i===q.answer;answers[current]={selected:i,correct:isCorrect};if(isCorrect){correct++;xp+=50;streak++;bestStreak=Math.max(bestStreak,streak);sound('good')}else{wrong++;streak=0;xp+=10;sound('bad')}renderQuestion();el('progressFill').style.width=((current+1)/questions.length*100)+'%';if(correct===1)el('badgeBox').textContent='🎖️ First Step! You got your first correct answer!';else if(bestStreak>=3)el('badgeBox').textContent='🔥 On Fire! You achieved a 3-answer streak!';else if(correct>=10)el('badgeBox').textContent='⭐ Knowledge Star! 10 correct answers unlocked!';if(streak>=3)el('streakMessage').textContent='🔥 Amazing! '+streak+' correct answers in a row!';else if(streak===0)el('streakMessage').textContent='Keep your focus. Your next answer can start a new streak!';else el('streakMessage').textContent='Great effort! Keep building your streak.'}
+function updateHUD(){el('xp').textContent=xp;el('correctNum').textContent=correct;el('wrongNum').textContent=wrong;el('streakNum').textContent=streak;el('bestNum').textContent=bestStreak}
+function nextQuestion(){if(!answers[current])return;if(current<questions.length-1){current++;renderQuestion();window.scrollTo({top:0,behavior:'smooth'})}else finishGame()}
+function finishGame(){if(finished)return;finished=true;let score=0;questions.forEach((q,i)=>{if(answers[i]?.correct)score+=q.points});const pct=score/totalMarks*100;el('game').classList.add('hidden');el('result').classList.remove('hidden');el('score').textContent=score.toFixed(1).replace(/\.0$/,'');el('percentage').textContent=pct.toFixed(1)+'%';el('correctCount').textContent=correct;el('wrongCount').textContent=wrong;el('finalXP').textContent=xp;let title,message,award;if(pct>=90){title='🌟 Outstanding English Master!';message='An excellent performance. You mastered this quest!';award='ENGLISH MASTER'}else if(pct>=75){title='👏 Brilliant Work!';message='A very strong result. Keep reaching higher!';award='ENGLISH CHAMPION'}else if(pct>=50){title='💪 Great Progress!';message='You are improving. Keep practising and growing!';award='RISING ACHIEVER'}else{title='📚 Keep Learning!';message='Every expert was once a beginner. Try again and improve!';award='BRAVE LEARNER'}el('resultTitle').textContent=title;el('resultMessage').textContent=message;el('answerReview').innerHTML='';questions.forEach((q,i)=>{const a=answers[i],good=a?.correct,item=document.createElement('div');item.className='reviewitem '+(good?'good':'bad');const title=document.createElement('b');title.textContent=`Q${i+1}. ${q.text}`;const yours=document.createElement('div');yours.textContent='Your answer: '+(a?q.options[a.selected]:'Not answered');const right=document.createElement('div');right.textContent='Correct answer: '+q.options[q.answer];const status=document.createElement('b');status.style.color=good?'#39d6a1':'#ff7187';status.textContent=good?`✓ Correct • ${q.points} marks`:'✗ Incorrect • 0 marks';item.append(title,yours,right,status);el('answerReview').append(item)});el('certStudent').textContent='ENGLISH QUEST PLAYER';el('certClass').textContent=player.className;el('certScore').textContent=score.toFixed(1).replace(/\.0$/,'')+' / '+totalMarks;el('certAward').textContent=award;el('certDate').textContent=new Date().toLocaleDateString('en-GB');el('certTeacher').textContent=player.teacher?'Presented by: '+player.teacher:'ENGLISH QUEST • PREP 3';window.scrollTo({top:0,behavior:'smooth'})}
+function printCertificate(){window.print()}
+</script></body></html>
